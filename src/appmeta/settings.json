@@ -1,0 +1,84 @@
+{
+  "format_version": 1,
+  "version": 1,
+  "fields": {
+    "language": {
+      "type": "enum",
+      "label": "Language",
+      "default": "en",
+      "options": [
+        {
+          "value": "en",
+          "label": "English"
+        },
+        {
+          "value": "fr",
+          "label": "Francais"
+        },
+        {
+          "value": "es",
+          "label": "Espanol"
+        },
+        {
+          "value": "de",
+          "label": "Deutsch"
+        },
+        {
+          "value": "it",
+          "label": "Italiano"
+        }
+      ]
+    },
+    "intervals": {
+      "type": "enum",
+      "label": "How intervals are played",
+      "default": "mixed",
+      "options": [
+        {
+          "value": "mixed",
+          "label": "Mixed: rising, falling or together"
+        },
+        {
+          "value": "up",
+          "label": "Rising (low note first)"
+        },
+        {
+          "value": "down",
+          "label": "Falling (high note first)"
+        },
+        {
+          "value": "together",
+          "label": "Together (both notes at once)"
+        }
+      ]
+    },
+    "goal": {
+      "type": "enum",
+      "label": "Questions a day (goal)",
+      "default": "20",
+      "options": [
+        {
+          "value": "10",
+          "label": "10"
+        },
+        {
+          "value": "20",
+          "label": "20"
+        },
+        {
+          "value": "30",
+          "label": "30"
+        },
+        {
+          "value": "50",
+          "label": "50"
+        }
+      ]
+    },
+    "all": {
+      "type": "boolean",
+      "label": "Open every interval and chord now (for musicians)",
+      "default": false
+    }
+  }
+}
