@@ -84,7 +84,7 @@ function random(): number {
 const pick = <T,>(list: T[]): T => list[Math.floor(random() * list.length)];
 
 // --- Time: the bar's local day ----------------------------------------------------------------------------------------
-export function offsetOf(stamp: unknown): number | null {
+function offsetOf(stamp: unknown): number | null {
   if (typeof stamp !== "string") return null;
   const m = /(Z|([+-])(\d\d):?(\d\d))$/.exec(stamp.trim());
   if (!m) return null;
@@ -98,20 +98,20 @@ const today = () => Math.floor(localNow() / 86400000);
 
 // --- Items, levels, scores ---------------------------------------------------------------------------------------------
 /** The items open in a mode, in the order of the grid (intervals by size, chords as listed). */
-export function openItems(m: Mode): string[] {
+function openItems(m: Mode): string[] {
   const n = state.all ? OPEN_ORDER[m].length : Math.max(1, Math.min(OPEN_ORDER[m].length, state.stats[m].level));
   const open = OPEN_ORDER[m].slice(0, n);
   return m === "intervals" ? open.sort((a, b) => Number(a) - Number(b)) : CHORD_IDS.filter((c) => open.includes(c));
 }
 /** Right answers out of the last ones for an item: [right, tries]. */
-export function score(m: Mode, item: string): [number, number] {
+function score(m: Mode, item: string): [number, number] {
   const h = state.stats[m].hist[item] || "";
   let r = 0;
   for (const c of h) if (c === "1") r++;
   return [r, h.length];
 }
 /** The next question: the items missed more often, and the new ones, come more often; never the same twice in a row. */
-export function nextQuestion(m: Mode, prev: string | null): Question {
+function nextQuestion(m: Mode, prev: string | null): Question {
   const items = openItems(m);
   const pool = items.length > 1 && prev ? items.filter((i) => i !== prev) : items;
   const weights = pool.map((i) => {
@@ -135,7 +135,7 @@ export function nextQuestion(m: Mode, prev: string | null): Question {
   return { mode: m, item, how, root };
 }
 /** The files that play a question (one after another). */
-export function soundsOf(q: Question): string[] {
+function soundsOf(q: Question): string[] {
   if (q.mode === "chords") return [`sounds/c${q.root}_${q.item}.snd`];
   const st = Number(q.item);
   if (q.how === "together") return [`sounds/h${q.root}_${st}.snd`];
@@ -143,7 +143,7 @@ export function soundsOf(q: Question): string[] {
   return q.how === "up" ? [low, high] : [high, low];
 }
 /** Records an answer; opens the next item when enough of the last answers were right. Gives the item it opened, or "". */
-export function record(m: Mode, item: string, right: boolean): string {
+function record(m: Mode, item: string, right: boolean): string {
   const s = state.stats[m];
   s.hist[item] = ((s.hist[item] || "") + (right ? "1" : "0")).slice(-HISTORY);
   s.recent = (s.recent + (right ? "1" : "0")).slice(-OPEN_AFTER);
@@ -168,11 +168,11 @@ export function record(m: Mode, item: string, right: boolean): string {
   return "";
 }
 /** Today's count against the goal: "12/20", then "20/20 +3" past the goal (extra practice still counts). */
-export function countText(n: number): string {
+function countText(n: number): string {
   return n > state.goal ? `${state.goal}/${state.goal} +${n - state.goal}` : `${n}/${state.goal}`;
 }
 /** Days in a row: still counting today and yesterday's run; broken after a day without the goal. */
-export function streakNow(): number {
+function streakNow(): number {
   const d = today();
   return state.streak.last >= d - 1 ? state.streak.days : 0;
 }
@@ -411,7 +411,7 @@ const B = "back";
 const CX = 74; // the back's centre (the status bar takes the right 12 px)
 
 /** About how many pixels a text takes in the bar's fonts: errs on the wide side. */
-export function pxWidth(s: string, font: string): number {
+function pxWidth(s: string, font: string): number {
   if (font === "tiny") return s.length * 4;
   const k = font === "small" ? 1 : font === "large" ? 1.55 : font === "bold" ? 1.5 : 1.4;
   let w = 0;
@@ -519,7 +519,7 @@ function gridEls(els: El[], items: string[], cursor: number, mark: (i: number) =
   }
 }
 /** A label for the menu's narrow columns (12 px for the intervals): two characters at most there. */
-export function menuLabel(item: string, cw: number): string {
+function menuLabel(item: string, cw: number): string {
   const s = shortName(item, state.lang);
   if (pxWidth(s, "tiny") <= cw - 1) return s;
   if (item === "6") return "Tr";
@@ -660,7 +660,7 @@ async function checkTime(): Promise<void> {
   }
 }
 
-export function main(): void {
+function main(): void {
   restore();
   let timeTimer: ReturnType<typeof setInterval> | undefined;
   let dayTimer: ReturnType<typeof setInterval> | undefined;
